@@ -2,7 +2,7 @@ import './App.css';
 import { useState } from "react"
 import Header from './Header';
 import Board from './Board';
-
+import Reset from './Reset';
 
 const PLAYER1 = "Player 1 : X";
 const PLAYER2 = "Player 2 : O";
@@ -38,6 +38,16 @@ function App() {
     setTablero(tableroCopy);
   }
 
+  function resetClick() {
+    setTablero([
+      ["-", "-", "-"],
+      ["-", "-", "-"],
+      ["-", "-", "-"],
+    ])
+    setPlayer(PLAYER1);
+  }
+
+
 
   return (
     <div className="App">
@@ -45,6 +55,7 @@ function App() {
       <h3>Contador de movimientos:{moves}</h3>
       <Header player={player} />
       <Board tablero={tablero} appClick={appClick} />
+      <Reset resetClick={resetClick} />
     </div>
   );
 }
