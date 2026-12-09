@@ -1,5 +1,6 @@
 import './App.css';
 import { useState } from "react"
+import { useEffect } from "react"
 import Header from './Header';
 import Board from './Board';
 import Reset from './Reset';
@@ -13,12 +14,15 @@ const PLAYER2 = "Player 2 : O";
 function App() {
 
   const [player, setPlayer] = useState(PLAYER1);
+  const [moves, setMoves] = useState(0);
+  const [data, setData] = useState(null);
   const [tablero, setTablero] = useState([
     ["-", "-", "-"],
     ["-", "-", "-"],
     ["-", "-", "-"],
   ]);
-  const [moves, setMoves] = useState(0);
+  const url = 'https://api.npoint.io/c734e05e43c5b87dd971';
+  
 
 
 
@@ -46,6 +50,28 @@ function App() {
     ])
     setPlayer(PLAYER1);
   }
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+				const response = await fetch(url);
+        if (response.ok) {
+          const data = await response.json(); 
+          setPlayer(data.turn);
+          setTablero(data.values);
+          setMoves(data.moves);
+          setData(data);
+        } else {
+          console.log('Respuesta de red OK pero respuesta de HTTP no OK');
+        }        				
+			} catch(e) {
+        console.log("ERROR", e);
+        
+			}    
+    }
+
+    fetchData();
+  }, []);
 
 
 
