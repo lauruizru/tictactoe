@@ -18,28 +18,31 @@ function App() {
     ["-", "-", "-"],
     ["-", "-", "-"],
   ]);
+  const [moves, setMoves] = useState(0);
 
 
 
-  function appClick(nfila, ncolumna){
-    console.log ("Has pulsado en la fila " + nfila + " y en la columna " + ncolumna);
+
+  function appClick(nfila, ncolumna) {
+    console.log("Has pulsado en la fila " + nfila + " y en la columna " + ncolumna);
     let tableroCopy = JSON.parse(JSON.stringify(tablero));
     let newFicha;
-    if (player === PLAYER1){
+    if (player === PLAYER1) {
       newFicha = "X";
     } else {
       newFicha = "0";
     }
-
     tableroCopy[nfila][ncolumna] = newFicha; //escribe la ficha en esa posición
     setPlayer(player === PLAYER1 ? PLAYER2 : PLAYER1);
-    setTablero(tableroCopy)
+    setMoves(moves + 1);
+    setTablero(tableroCopy);
   }
 
 
   return (
     <div className="App">
       <h1>TicTacToe</h1>
+      <h3>Contador de movimientos:{moves}</h3>
       <Header player={player} />
       <Board tablero={tablero} appClick={appClick} />
     </div>
