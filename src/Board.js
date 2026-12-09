@@ -1,3 +1,6 @@
+import Celda from "./Celda";
+
+
 export default function Board(props) {
 
 
@@ -7,8 +10,8 @@ export default function Board(props) {
             {props.tablero.map((fila, i) => (
                 <div key={i} style={{ display: "flex" }}>
                     {fila.map((columna, j) => (
-                        <div key={j} style={{ width: 40, height: 40, border: "1px solid black" }}>
-                            {columna}
+                        <div>
+                            <Celda key={j} valor={columna} />
                         </div>
                     ))}
                 </div>
