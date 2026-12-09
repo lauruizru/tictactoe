@@ -15,14 +15,13 @@ function App() {
 
   const [player, setPlayer] = useState(PLAYER1);
   const [moves, setMoves] = useState(0);
-  const [data, setData] = useState(null);
   const [tablero, setTablero] = useState([
     ["-", "-", "-"],
     ["-", "-", "-"],
     ["-", "-", "-"],
   ]);
   const url = 'https://api.npoint.io/c734e05e43c5b87dd971';
-  
+  const [loading, setLoading] = useState(true);
 
 
 
@@ -54,20 +53,20 @@ function App() {
   useEffect(() => {
     async function fetchData() {
       try {
-				const response = await fetch(url);
+        const response = await fetch(url);
         if (response.ok) {
-          const data = await response.json(); 
+          const data = await response.json();
           setPlayer(data.turn);
           setTablero(data.values);
           setMoves(data.moves);
-          setData(data);
+          setLoading(false);
         } else {
           console.log('Respuesta de red OK pero respuesta de HTTP no OK');
-        }        				
-			} catch(e) {
+        }
+      } catch (e) {
         console.log("ERROR", e);
-        
-			}    
+
+      }
     }
 
     fetchData();
@@ -78,10 +77,11 @@ function App() {
   return (
     <div className="App">
       <h1>TicTacToe</h1>
+      {loading ? <h1>Loading... </h1> : <div> <Header player={player} />
       <h3>Contador de movimientos:{moves}</h3>
-      <Header player={player} />
+
       <Board tablero={tablero} appClick={appClick} />
-      <Reset resetClick={resetClick} />
+      <Reset resetClick={resetClick} /> </div>}
     </div>
   );
 }
