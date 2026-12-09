@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import { useState } from "react"
 import Header from './Header';
@@ -21,11 +20,17 @@ function App() {
   ]);
 
 
+
+  function appClick(nfila, ncolumna){
+    console.log ("Has pulsado en la fila " + nfila + " y en la columna " + ncolumna);
+  }
+
+
   return (
     <div className="App">
       <h1>TicTacToe</h1>
       <Header player={player} />
-      <Board tablero={tablero} />
+      <Board tablero={tablero} appClick={appClick} />
     </div>
   );
 }

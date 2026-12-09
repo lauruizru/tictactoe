@@ -8,10 +8,10 @@ export default function Board(props) {
     return (
         <div>
             {props.tablero.map((fila, i) => (
-                <div key={i} style={{ display: "flex" }}>
+                <div key={i} style={{display : "flex", justifyContent: "center"}} >
                     {fila.map((columna, j) => (
-                        <div>
-                            <Celda key={j} valor={columna} />
+                        <div key={j} style={{ display: "flex", justifyContent: "center" }}>
+                            <Celda valor={columna} boardClick={props.appClick}/>
                         </div>
                     ))}
                 </div>
