@@ -34,7 +34,7 @@ function App() {
     if (player === PLAYER1) {
       newFicha = "X";
     } else {
-      newFicha = "0";
+      newFicha = "O";
     }
     tableroCopy[nfila][ncolumna] = newFicha; //escribe la ficha en esa posición
     setPlayer(player === PLAYER1 ? PLAYER2 : PLAYER1);
@@ -49,6 +49,7 @@ function App() {
       ["-", "-", "-"],
     ])
     setPlayer(PLAYER1);
+    setMoves(0);
   }
 
   useEffect(() => {
@@ -79,8 +80,7 @@ function App() {
     <div className="App">
       <h1>TicTacToe</h1>
       {loading ? <h1>Loading... </h1> : <div> <Header player={player} />
-      <h3>Contador de movimientos:{moves}</h3>
-
+      <h3>Contador de movimientos: {moves}</h3>
       <Board tablero={tablero} appClick={appClick} />
       <Reset resetClick={resetClick} /> </div>}
     </div>
