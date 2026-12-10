@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import Header from './Header';
 import Board from './Board';
 import Reset from './Reset';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const PLAYER1 = "Player 1 : X";
 const PLAYER2 = "Player 2 : O";
